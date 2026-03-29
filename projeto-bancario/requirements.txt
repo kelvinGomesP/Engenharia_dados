@@ -1,0 +1,59 @@
+basedosdados==2.0.2
+brotlicffi @ file:///croot/brotlicffi_1736182461069/work
+cachetools==5.5.2
+certifi @ file:///croot/certifi_1754570635119/work/certifi
+cffi @ file:///croot/cffi_1736182485317/work
+charset-normalizer @ file:///croot/charset-normalizer_1721748349566/work
+db-dtypes==1.4.3
+et_xmlfile==2.0.0
+Faker==37.8.0
+google-api-core==2.25.1
+google-api-python-client==2.181.0
+google-auth==2.40.3
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.2
+google-cloud-bigquery==3.36.0
+google-cloud-bigquery-connection==1.18.3
+google-cloud-bigquery-storage==2.33.0
+google-cloud-core==2.4.3
+google-cloud-storage==2.19.0
+google-crc32c==1.7.1
+google-resumable-media==2.7.2
+googleapis-common-protos==1.70.0
+grpc-google-iam-v1==0.14.2
+grpcio==1.74.0
+grpcio-status==1.74.0
+httplib2==0.30.0
+idna @ file:///work/perseverance-python-buildout/croot/idna_1728385935861/work
+kafka-python==2.2.15
+loguru==0.7.3
+numpy==2.3.2
+oauthlib==3.3.1
+openpyxl==3.1.5
+packaging==25.0
+pandas==2.3.2
+pandas-gbq==0.29.2
+proto-plus==1.26.1
+protobuf==6.32.0
+psycopg2-binary==2.9.10
+pyarrow==21.0.0
+pyasn1==0.6.1
+pyasn1_modules==0.4.2
+pycparser @ file:///tmp/build/80754af9/pycparser_1636541352034/work
+pydata-google-auth==1.9.1
+pyparsing==3.2.3
+PySocks @ file:///work/perseverance-python-buildout/croot/pysocks_1728386193338/work
+python-dateutil==2.9.0.post0
+python-dotenv==1.1.1
+pytz==2025.2
+requests @ file:///croot/requests_1756709366904/work
+requests-oauthlib==2.0.0
+rsa==4.9.1
+setuptools==78.1.1
+six==1.17.0
+tomlkit==0.11.8
+tqdm==4.67.1
+tzdata==2025.2
+uritemplate==4.2.0
+urllib3 @ file:///croot/urllib3_1750775463400/work
+wheel==0.45.1

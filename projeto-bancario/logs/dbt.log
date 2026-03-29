@@ -1,0 +1,88 @@
+[0m02:33:01.539764 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d5c6a1a1160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d5c6bbb9a90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d5c69890410>]}
+
+
+============================== 02:33:01.542494 | d9cd1e61-f593-489f-9683-8cd22dd24b79 ==============================
+[0m02:33:01.542494 [info ] [MainThread]: Running with dbt=1.11.0-b2
+[0m02:33:01.542950 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'static_parser': 'True', 'profiles_dir': '/home/kelvin/.dbt', 'no_print': 'None', 'log_cache_events': 'False', 'log_format': 'default', 'indirect_selection': 'eager', 'write_json': 'True', 'empty': 'None', 'target_path': 'None', 'cache_selected_only': 'False', 'invocation_command': 'dbt init banking', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_experimental_parser': 'False', 'warn_error': 'None', 'printer_width': '80', 'use_colors': 'True', 'introspect': 'True', 'quiet': 'False', 'log_path': 'logs', 'send_anonymous_usage_stats': 'True', 'version_check': 'True', 'fail_fast': 'False', 'debug': 'False'}
+[0m02:33:01.549321 [info ] [MainThread]: Creating dbt configuration folder at /home/kelvin/.dbt
+[0m02:33:01.550572 [debug] [MainThread]: Starter project path: /home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/include/starter_project
+[0m02:33:01.553890 [info ] [MainThread]: 
+Your new dbt project "banking" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m02:33:01.554330 [info ] [MainThread]: Setting up your profile.
+[0m02:33:41.262319 [error] [MainThread]: Encountered an error:
+
+[0m02:33:41.265400 [error] [MainThread]: Traceback (most recent call last):
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/cli/requires.py", line 178, in wrapper
+    result, success = func(*args, **kwargs)
+                      ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/cli/requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/cli/main.py", line 483, in init
+    results = task.run()
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/task/init.py", line 346, in run
+    self.setup_profile(profile_name)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/task/init.py", line 262, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/task/init.py", line 179, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/task/init.py", line 163, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/dbt/task/init.py", line 129, in generate_target_from_input
+    target[key] = click.prompt(
+                  ~~~~~~~~~~~~^
+        text, default=default, hide_input=hide_input, type=type
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/click/termui.py", line 168, in prompt
+    value = prompt_func(prompt)
+  File "/home/kelvin/miniconda3/envs/engenharia_dados/lib/python3.13/site-packages/click/termui.py", line 151, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m02:33:41.266554 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 37.154877, "process_in_blocks": "156336", "process_kernel_time": 0.337286, "process_mem_max_rss": "201296", "process_out_blocks": "80", "process_user_time": 2.382627}
+[0m02:33:41.267192 [debug] [MainThread]: Command `dbt init` failed at 02:33:41.267103 after 37.16 seconds
+[0m02:33:41.267499 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d5c49281220>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d5c49453410>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7d5c493d3350>]}
+[0m02:33:41.267856 [debug] [MainThread]: Flushing usage events
+[0m02:33:41.990527 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:33:44.586723 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c247e285160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c247fd7da90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c247d978410>]}
+
+
+============================== 02:33:44.589306 | 0bc930b4-6d9d-4fe7-abb9-9fe07f444f4c ==============================
+[0m02:33:44.589306 [info ] [MainThread]: Running with dbt=1.11.0-b2
+[0m02:33:44.589775 [debug] [MainThread]: running dbt with arguments {'cache_selected_only': 'False', 'no_print': 'None', 'introspect': 'True', 'invocation_command': 'dbt init banking', 'quiet': 'False', 'profiles_dir': '/home/kelvin/.dbt', 'warn_error': 'None', 'debug': 'False', 'log_path': 'logs', 'printer_width': '80', 'empty': 'None', 'write_json': 'True', 'version_check': 'True', 'log_format': 'default', 'use_experimental_parser': 'False', 'static_parser': 'True', 'fail_fast': 'False', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'target_path': 'None', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m02:33:44.596862 [info ] [MainThread]: A project called banking already exists here.
+[0m02:33:44.598010 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.056189433, "process_in_blocks": "0", "process_kernel_time": 0.086548, "process_mem_max_rss": "99616", "process_out_blocks": "0", "process_user_time": 1.155417}
+[0m02:33:44.598517 [debug] [MainThread]: Command `dbt init` succeeded at 02:33:44.598409 after 0.06 seconds
+[0m02:33:44.598860 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c247d24a2c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c247d2cf0b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7c247d4ae9c0>]}
+[0m02:33:44.599277 [debug] [MainThread]: Flushing usage events
+[0m02:33:45.204862 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:33:49.582248 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cfda899160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cfdc2bda90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cfd9f88410>]}
+
+
+============================== 02:33:49.585223 | 8a1595f0-aebd-4e9a-9f9b-197ae89e62a6 ==============================
+[0m02:33:49.585223 [info ] [MainThread]: Running with dbt=1.11.0-b2
+[0m02:33:49.585712 [debug] [MainThread]: running dbt with arguments {'no_print': 'None', 'profiles_dir': '/home/kelvin/.dbt', 'send_anonymous_usage_stats': 'True', 'introspect': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': 'logs', 'fail_fast': 'False', 'printer_width': '80', 'invocation_command': 'dbt init banking', 'debug': 'False', 'log_cache_events': 'False', 'use_experimental_parser': 'False', 'quiet': 'False', 'use_colors': 'True', 'log_format': 'default', 'warn_error': 'None', 'partial_parse': 'True', 'empty': 'None', 'cache_selected_only': 'False', 'write_json': 'True', 'static_parser': 'True', 'version_check': 'True', 'indirect_selection': 'eager'}
+[0m02:33:49.592058 [info ] [MainThread]: A project called banking already exists here.
+[0m02:33:49.593236 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.05624559, "process_in_blocks": "0", "process_kernel_time": 0.216096, "process_mem_max_rss": "99584", "process_out_blocks": "8", "process_user_time": 1.084806}
+[0m02:33:49.593853 [debug] [MainThread]: Command `dbt init` succeeded at 02:33:49.593722 after 0.06 seconds
+[0m02:33:49.594239 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cfd985a2c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cfd98df0b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x76cfd9abe9c0>]}
+[0m02:33:49.594641 [debug] [MainThread]: Flushing usage events
+[0m02:33:51.533606 [debug] [MainThread]: An error was encountered while trying to flush usage events

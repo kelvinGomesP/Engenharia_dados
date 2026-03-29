@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+  # Serviço principal com Airflow + PySpark
+  sap-bi-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sap-bi-medallion
+    ports:
+      - "8080:8080"  # Airflow UI
+      - "4040:4040"  # Spark UI
+    environment:
+      - SAP_HOST=${SAP_HOST:-sap-server}
+      - SAP_CLIENT=${SAP_CLIENT:-100}
+      - SAP_USER=${SAP_USER:-usuario}
+      - SAP_PASSWORD=${SAP_PASSWORD:-senha}
+      - SAP_LANG=${SAP_LANG:-PT}
+      - POWERBI_WORKSPACE=${POWERBI_WORKSPACE:-}
+      - POWERBI_TOKEN=${POWERBI_TOKEN:-}
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./plugins:/opt/airflow/plugins
+      - ./logs:/opt/airflow/logs
+      - medallion_bronze:/data/bronze
+      - medallion_silver:/data/silver
+      - medallion_gold:/data/gold
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - medallion-network
+    depends_on:
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # PostgreSQL para metadados
+  postgres:
+    image: postgres:15-alpine
+    container_name: medallion-postgres
+    environment:
+      - POSTGRES_USER=airflow
+      - POSTGRES_PASSWORD=airflow
+      - POSTGRES_DB=airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - medallion-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO para armazenamento (simulando S3)
+  minio:
+    image: minio/minio:latest
+    container_name: medallion-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio_data:/minio_data
+    networks:
+      - medallion-network
+    command: server /minio_data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:
+  minio_data:
+  medallion_bronze:
+  medallion_silver:
+  medallion_gold:
+
+networks:
+  medallion-network:
+    driver: bridge
